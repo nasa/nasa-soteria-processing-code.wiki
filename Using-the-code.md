@@ -1,13 +1,14 @@
 Welcome to the nasa-soteria-processing-code wiki!
 
-This repository houses the code to access, organize, and process data from the SOTERIA simulation study. The data is explained in detail in a separate publicly available document. ** This document is currently undergoing internal NASA review and a link will be provided once available.** 
+This repository houses the code to access, organize, and process data from the SOTERIA simulation study. The data is publicly available at the Registry of Open Data on [AWS Registry](https://registry.opendata.aws/) and can be found by searching for "soteria", or more specifically, "nasa-soteria-data". The data is explained in detail in a separate publicly available document. ** This document is currently undergoing internal NASA review and a link will be provided once available.** 
 
 # 1) Setup Access and Software
-In order to access the data in it's current repository (Amazon S3 bucket), XX
+In order to access the data in it's current repository (Amazon S3 bucket), you will need to setup Amazon CLI on your machine. 
+The data can be pulled and listed using standard aws cli functions (see [AWS CLI](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-bucket-intro.html) section).
 
 A number of steps need to be taken to get access to the data and the code that we used for transferring the data, initial quality assurance checks, and initial preprocessing and analyses.
 
-In order to use the code that is stored in this appdat project, you will need to install Python 3.10 and several modules (Other versions of Python3 will probably work):
+In order to use this python code, you will need to install Python 3.10 and several modules (Other versions of Python3 will probably work):
 
 -tensorflow
 -matplotlib
@@ -25,12 +26,12 @@ Description of the order of events from data synching to most recent analyses (a
 ## Data Transfer (Will not need repeated unless a problem is discovered)
 - Data Synching/Collection - MAPPS synch done in real-time room while adaptors were running on respective acquisition machines
 - Manual Transfer of raw and synched files from MAPPS machine (and acq. machines for raw) to external hard drive
-- Auto Transfer of files from external drive to Box (**_transfer_to_box.m _**)
-- Compare file size between external drive and Box to confirm complete transfer (**_compare_file_size.py _**)
+- Auto Transfer of files from external drive to Box (**transfer_to_box.m **)
+- Compare file size between external drive and Box to confirm complete transfer (**compare_file_size.py **)
 - For public access, we eventually decided to copy the Box repository to an Amazon S3 bucket (using Amazon cli functions).
 
 ## Export data from MAPPS files to csv (export_raw_data.py)
-- Check whether the files even exist, and generate heatmaps to visualize how many files missing (**_check_rawdata_exists.py _**and **_check_rawdata_exists_summary.py _**)
+- Check whether the files even exist, and generate heatmaps to visualize how many files missing (**check_rawdata_exists.py **and **check_rawdata_exists_summary.py **)
 - Find the events the index of the "events" for each scenario and participant (find_events.py)
 
 
