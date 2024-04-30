@@ -10,12 +10,12 @@ A number of steps need to be taken to get access to the data and the code that w
 
 In order to use this python code, you will need to install Python 3.10 and several modules (Other versions of Python3 will probably work):
 
--tensorflow
--matplotlib
--scipy
--pandas
--numpy
--mne
+- tensorflow
+- matplotlib
+- scipy
+- pandas
+- numpy
+- mne
 
 
 # 2) Data Quality Assurance And Processing Steps
